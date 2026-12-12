@@ -234,7 +234,11 @@ exec_databricks_sql_file() {
   local rendered_sql
   rendered_sql=$(render_sql_template "$sql_template")
 
-  python3 - "$rendered_sql" <<'PY' | while IFS= read -r -d '' stmt
+  while IFS= read -r -d '' stmt; do
+    log_info "Executing Databricks SQL statement..."
+    run_databricks_sql "$stmt" "$override_token"
+  done < <(
+    python3 - "$rendered_sql" <<'PY'
 import sys
 
 no_comments = "\n".join(
@@ -245,10 +249,7 @@ for part in no_comments.split(";"):
     if cleaned:
         sys.stdout.write(cleaned + "\0")
 PY
-  do
-    log_info "Executing Databricks SQL statement..."
-    run_databricks_sql "$stmt" "$override_token"
-  done
+  )
 }
 
 mint_sp_oauth_secret() {

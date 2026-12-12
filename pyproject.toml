@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "databricks-aws-mesh-poc"
+version = "0.1.0"
+description = "2-Account Databricks Unity Catalog Data Mesh on AWS with Private ECS Fargate DuckDB Ingest and Zero-S3-Permission Athena Consumption"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.0",
+    "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.0",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+mesh-poc = "mesh_poc.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mesh_poc"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+exclude = ["^\\.venv/", "^data/"]

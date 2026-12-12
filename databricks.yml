@@ -1,0 +1,21 @@
+bundle:
+  name: databricks_aws_mesh_poc
+
+include:
+  - resources/*.yml
+
+variables:
+  analytics_catalog:
+    description: Consumer domain Unity Catalog name (analytics_domain)
+    default: analytics_domain
+  sales_catalog:
+    description: Producer domain Unity Catalog name (sales_domain)
+    default: sales_domain
+  landing_s3_uri:
+    description: S3 landing path for Auto Loader JSONL events (s3://<analytics-bucket>/landing)
+    default: s3://mesh-analytics-domain-000000000000/landing
+
+targets:
+  dev:
+    mode: development
+    default: true

@@ -1,0 +1,10 @@
+aws_region            = "eu-west-1"
+prefix                = "mesh"
+sales_aws_profile     = "mesh-sales"
+analytics_aws_profile = "mesh-analytics"
+databricks_host       = "https://dbc-xxxxxxxx-xxxx.cloud.databricks.com"
+databricks_profile    = "mesh-consumer-dev"
+
+# Optional Account A ECS Fargate DuckDB container settings
+# ecs_image_tag        = "v1"
+# ecs_cpu_architecture = "ARM64"

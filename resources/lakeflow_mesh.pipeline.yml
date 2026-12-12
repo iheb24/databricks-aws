@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    lakeflow_mesh_pipeline:
+      name: "[${bundle.target}] UC Data Mesh Lakeflow Pipeline"
+      catalog: ${var.analytics_catalog}
+      target: silver
+      serverless: true
+      continuous: false
+      channel: current
+      photon: true
+      configuration:
+        mesh.sales_catalog: ${var.sales_catalog}
+        mesh.landing_s3_uri: ${var.landing_s3_uri}
+      libraries:
+        - file:
+            path: ../src/lakeflow/mesh_pipeline.sql

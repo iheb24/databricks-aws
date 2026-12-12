@@ -1,0 +1,42 @@
+# Planning & working artifacts (curated architecture notes tracked explicitly)
+planning/*
+!planning/duckdb-aws-vs-uc.md
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Environment & Databricks bundle state
+.env
+.env.*
+!.env.example
+.databricks/
+
+# Generated PoC data
+data/generated/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

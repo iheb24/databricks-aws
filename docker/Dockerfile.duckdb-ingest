@@ -1,0 +1,21 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+
+RUN pip install --no-cache-dir . \
+    && mkdir -p /opt/duckdb_extensions \
+    && python3 -c "import duckdb; c = duckdb.connect(':memory:', config={'extension_directory': '/opt/duckdb_extensions'}); [c.execute(f'INSTALL {e}; LOAD {e};') for e in ('httpfs', 'delta', 'uc_catalog')]; c.close()" \
+    && useradd --uid 10001 --create-home --shell /sbin/nologin appuser \
+    && chown -R 10001:10001 /opt/duckdb_extensions /app
+
+USER 10001
+
+ENV DUCKDB_EXTENSION_DIR=/opt/duckdb_extensions \
+    MESH_OUTPUT_DIR=/tmp/mesh-data \
+    HOME=/tmp \
+    PYTHONUNBUFFERED=1
+
+ENTRYPOINT ["mesh-poc", "--output-dir", "/tmp/mesh-data", "run-ecs-ingest"]

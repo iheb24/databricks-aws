@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.env.*
+*.tfstate*
+data/
+infra/
+docs/
+planning/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/

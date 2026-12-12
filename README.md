@@ -119,12 +119,11 @@ brew install terraform-linters/tap/tflint aquasecurity/trivy/trivy \
 │       └── aws_athena_uc_consumer/       # Isolated Athena results S3/WG + Secrets Mgr + zero-S3 Glue role
 ├── docker/
 │   └── Dockerfile.duckdb-ingest          # Non-root image pre-baking DuckDB 2.0.1 extensions offline
-├── planning/
-│   └── duckdb-aws-vs-uc.md               # ADR: AWS-native DuckDB integrations vs. Symmetric UC Vending
 ├── sql/                                  # Phase 1, 3 & 4 SQL scripts (Databricks SQL & Athena)
 ├── scripts/                              # Ordered lifecycle scripts (00-04, 01a image, demo.sh, teardown.sh)
 └── docs/
     ├── architecture.md                   # ADR: Enterprise Pattern A, Trial vs Prod, & Brownfield LF Migration
+    ├── duckdb-aws-vs-uc.md               # ADR: AWS-native DuckDB integrations vs. Symmetric UC Vending
     ├── enterprise-graduation.md          # Step-by-step Tier 2 Private PoC -> Tier 3 Enterprise PrivateLink/KMS
     ├── setup.md                          # Step-by-step 2-account Terraform & Databricks OAuth2 setup
     └── usage.md                          # Guided walkthrough of --local-only and all 4 live phases
@@ -136,7 +135,7 @@ brew install terraform-linters/tap/tflint aquasecurity/trivy/trivy \
 
 - [docs/architecture.md](docs/architecture.md) — Architectural Decision Record covering the multi-account/multi-region UC blueprint, explicit PoC scope boundaries, why AWS Lake Formation is excluded upstream, and how brownfield Glue estates migrate.
 - [docs/enterprise-graduation.md](docs/enterprise-graduation.md) — Concrete upgrade checklist from this Tier 2 Private PoC (VPC + S3 Gateway Endpoint + KMS CMK + NAT Gateway) to Tier 3 Full Enterprise Production (Multi-AZ AWS PrivateLink, multi-domain KMS CMKs, Automated Rotation, SCPs, and GitHub OIDC CI/CD).
-- [planning/duckdb-aws-vs-uc.md](planning/duckdb-aws-vs-uc.md) — Comparison of AWS-native DuckDB integrations (`Athena on DuckDB`, `s3_tables`, `GLUE`) vs. Symmetric Unity Catalog Credential Vending (`DuckDB -> UC Bronze` + `UC -> Athena SOURCE_VENDED`).
+- [docs/duckdb-aws-vs-uc.md](docs/duckdb-aws-vs-uc.md) — Comparison of AWS-native DuckDB integrations (`Athena on DuckDB`, `s3_tables`, `GLUE`) vs. Symmetric Unity Catalog Credential Vending (`DuckDB -> UC Bronze` + `UC -> Athena SOURCE_VENDED`).
 - [docs/setup.md](docs/setup.md) — Prerequisites, pinned versions, remote S3 state bootstrap, and Terraform deployment.
 - [docs/usage.md](docs/usage.md) — Guided walkthrough of `--local-only` and all 4 live phases, expected outputs, and troubleshooting.
 

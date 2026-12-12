@@ -15,7 +15,7 @@ Guidelines for agentic contributors. Reviewers hold human contributors to the sa
 - Never commit secrets, AWS account IDs, workspace URLs, or real `*.tfvars` / `.env` files. Only `*.tfvars.example` and `.env.example` belong in git.
 - Never commit Terraform state (`*.tfstate*`), `.terraform/`, `.venv/`, or generated Parquet/JSONL artifacts (`data/generated/`).
 - Zero-PAT authentication: use CLI OAuth2 (`DATABRICKS_PROFILE`), ephemeral 1h Service Principal secrets deleted in `EXIT` traps (`mesh-sales-duckdb-ingest-sp`, `mesh-analytics-consumer-sp`), and imperative AWS Secrets Manager storage via `scripts/04-aws-athena-source-vended.sh` (`mesh-aws-glue-federation-sp`) — never `aws_secretsmanager_secret_version` in Terraform.
-- Tracked documentation lives in `README.md`, `docs/{architecture,enterprise-graduation,setup,usage}.md`, `planning/duckdb-aws-vs-uc.md`, and this `agent.md`.
+- Tracked documentation lives in `README.md`, `docs/{architecture,duckdb-aws-vs-uc,enterprise-graduation,setup,usage}.md`, and this `agent.md`.
 
 ## 3. Repository Map
 

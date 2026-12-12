@@ -1,6 +1,5 @@
-# Planning & working artifacts (curated architecture notes tracked explicitly)
-planning/*
-!planning/duckdb-aws-vs-uc.md
+# Planning & working artifacts
+**planning/**
 
 # Terraform
 **/.terraform/*
